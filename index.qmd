@@ -1,0 +1,7 @@
+---
+title: "Writing"
+---
+
+- [Notes](notes/index.qmd)
+- [Margins](margins/index.qmd)
+- [Randomness and Structure — Deerwalk talk](https://barrel111.github.io/talks/deerwalk-26/)

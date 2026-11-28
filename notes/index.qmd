@@ -1,0 +1,9 @@
+---
+title: Notes
+toc: false
+listing:
+  contents: "*/index.qmd"
+  type: table
+  fields: [title]
+  sort: "title asc"
+---
