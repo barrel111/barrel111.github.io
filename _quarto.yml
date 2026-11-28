@@ -1,0 +1,32 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - "notes/**/*.qmd"
+    - "margins/**/*.qmd"
+
+website:
+  navbar: false
+  search: false
+
+from: markdown+tex_math_single_backslash
+
+format:
+  thms-html:
+    mainfont: "EB Garamond"
+    html-math-method:
+      method: mathjax
+      url: "https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-mml-chtml.js"
+    code-copy: true
+
+filters:
+  - math-web
+
+math-web:
+  macros:
+    - latex/math-core.sty
+    - latex/math-analysis.sty
+    - latex/math-prob.sty
+    - latex/math-complexity.sty
+    - latex/math-opt.sty
