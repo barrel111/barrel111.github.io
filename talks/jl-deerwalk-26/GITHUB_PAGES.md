@@ -9,8 +9,8 @@ and the dependencies in `talks/jl-deerwalk-26/requirements-pages.txt` installed.
 
 ```sh
 marimo check talks/jl-deerwalk-26/notebooks/jl_nb.py
-(cd talks/jl-deerwalk-26/notebooks && marimo export html-wasm jl_nb.py -o ../../../_site/talks/deerwalk-26 --mode run --force)
-python -m http.server --directory _site 8000
+(cd talks/jl-deerwalk-26/notebooks && marimo export html-wasm jl_nb.py -o ../../../_build/talks/deerwalk-26 --mode run --force)
+python -m http.server --directory _build 8000
 ```
 
 Open <http://localhost:8000/talks/deerwalk-26/>. The original talks repository
