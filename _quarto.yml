@@ -1,10 +1,12 @@
 project:
   type: website
   output-dir: _site
-  post-render: rm -f _site/index.html
+  render:
+    - index.qmd
+    - "notes/**/*.qmd"
+    - "margins/**/*.qmd"
 
 website:
-  site-url: "https://barrel111.github.io/notes/"
   navbar: false
   search: false
 
@@ -13,12 +15,6 @@ from: markdown+tex_math_single_backslash
 format:
   thms-html:
     mainfont: "EB Garamond"
-    css: styles.css
-    title-block-banner: "#f7f7f4"
-    title-block-banner-color: "#373a3c"
-    toc: true
-    toc-location: right
-    number-sections: false
     html-math-method:
       method: mathjax
       url: "https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-mml-chtml.js"
@@ -26,9 +22,6 @@ format:
 
 filters:
   - math-web
-  - toc-start
-
-toc-start: first-section
 
 math-web:
   macros:

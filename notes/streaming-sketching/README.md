@@ -6,24 +6,23 @@ styling and collapsible proofs. Requires Quarto 1.7 or newer.
 
 ## Preview and build
 
-Run these commands from `~/Documents/notes/`:
+Run these commands from `~/Documents/writing/`:
 
 ```sh
-quarto preview streaming-sketching/index.qmd
+quarto preview notes/streaming-sketching/index.qmd
 ```
 
-To build this page in `_site/streaming-sketching/`:
+To build this page in `_site/notes/streaming-sketching/`:
 
 ```sh
-quarto render streaming-sketching/index.qmd
+quarto render notes/streaming-sketching/index.qmd
 ```
 
 ## Edit
 
 - Edit `index.qmd` for the notes page.
-- Shared LaTeX commands come from `../latex/`, a symlink to
-  `~/Documents/configs/latex/`. Changes to those source files are picked up on render.
-- Edit `_metadata.yml` for page-specific options; `../_quarto.yml` controls the shared website. Keep this folder free of a nested `_quarto.yml` so it remains part of the notes site.
+- Shared LaTeX commands come from the tracked snapshot in `../../latex/`.
+- Edit `_metadata.yml` for page-specific options; `../../_quarto.yml` controls the shared website. Keep this folder free of a nested `_quarto.yml` so it remains part of the notes site.
 - Edit `styles.css` for the page layout, which follows the shared notes site's
   grid layout and supports a right-hand table of contents.
 - Add `.qmd` pages and link to them from the page content.
@@ -141,7 +140,7 @@ setting for one block, add e.g. `html-line-number=false` to its fence.
 Algorithm commands belong outside math delimiters; use `$...$` only for their
 mathematical expressions. Existing full `algorithm`/`algorithmic` blocks also
 work. The `pseudocode-short` filter must run before `pseudocode`; its reuse
-instructions are in `../_extensions/local/pseudocode-short/README.md`.
+instructions are in `../../_extensions/local/pseudocode-short/README.md`.
 
 The installed pseudocode filter has a local compatibility fix to initialize
 on `DOMContentLoaded`, after math-web's deferred KaTeX script is ready.
@@ -161,22 +160,15 @@ leading, reading width, ToC width, and outer insets together.
 does not add an extra top margin.
 The local `toc-start` extension aligns the right-hand ToC with its first linked
 section, below the opening epigraphs. It recalculates when fonts or layout
-change. See `../_extensions/local/toc-start/README.md` for reuse in other projects
+change. See `../../_extensions/local/toc-start/README.md` for reuse in other projects
 and page-level options.
-`../_quarto.yml` imports the preamble's `math-core`, `math-analysis`, `math-prob`,
+`../../_quarto.yml` imports the preamble's `math-core`, `math-analysis`, `math-prob`,
 `math-complexity`, and `math-opt` modules directly. The full `preamble.sty`
 also contains LaTeX layout code and is not a web notation input.
-Extensions are vendored in `../_extensions/`; keep that directory in version
+Extensions are vendored in `../../_extensions/`; keep that directory in version
 control. The installed versions are math-web 1.0.0 and thms 1.1.0.
 
-If setting up another checkout with the same sibling `configs/` directory,
-create the shared link from the `notes/` directory:
-
-```sh
-ln -s ../configs/latex latex
-```
-
-To update them, run from the notes root:
+To update them, run from the monorepo root:
 
 ```sh
 quarto update barrel111/math-web

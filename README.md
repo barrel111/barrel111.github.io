@@ -1,0 +1,28 @@
+# Writing
+
+`notes/` holds topic-length notes. For a short, linkable margin, add
+`margins/entries/<slug>.qmd` with a YAML title and a body. The margins index
+picks it up on the next project render. Each talk under `talks/` owns its build.
+
+With Quarto 1.7.32, run `quarto preview` or `quarto render` from the root.
+Preview one note with `quarto preview notes/linear-optimization/index.qmd`.
+The Quarto output lives in `_site/`. To build the interactive talk at
+`_site/talks/deerwalk-26/`, see the [Deerwalk instructions](talks/jl-deerwalk-26/GITHUB_PAGES.md).
+
+## Shared dependencies
+
+The project uses the checked-in extensions under `_extensions/` and the
+LaTeX packages under `latex/`. The root Quarto config lists the five notation
+modules for HTML. TeX documents can use the full preamble by adding `latex/`
+to their TeX search path. Page-specific hooks and macros stay with their notes.
+
+The LaTeX packages come from `barrel111/configs` at
+`e988aa67d82bf0cfd4d01bd7923e9df79bf3ce1a`. To update the snapshot, review
+the changes to `latex/*.sty` at the desired revision, copy those tracked
+packages here, and record the new commit in this paragraph.
+
+## Publishing
+
+The original notes and talks repositories serve their existing Pages URLs.
+This repository builds locally and checks changes in CI. Switching the live
+sites to these sources is a separate cutover.
