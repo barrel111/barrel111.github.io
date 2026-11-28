@@ -16,10 +16,10 @@ LaTeX packages under `latex/`. The root Quarto config lists the five notation
 modules for HTML. TeX documents can use the full preamble by adding `latex/`
 to their TeX search path. Page-specific hooks and macros stay with their notes.
 
-The LaTeX packages come from `barrel111/configs` at
-`e988aa67d82bf0cfd4d01bd7923e9df79bf3ce1a`. To update the snapshot, review
-the changes to `latex/*.sty` at the desired revision, copy those tracked
-packages here, and record the new commit in this paragraph.
+Clone `barrel111/configs` alongside this repository so the tracked symlink
+`latex -> ../configs/latex` resolves. Edit a style through either path and
+render locally to pick up the change. Commit style edits in `configs`.
+Each writing CI run checks out `configs/main` alongside `writing`.
 
 ## Publishing
 

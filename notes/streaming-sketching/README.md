@@ -21,7 +21,7 @@ quarto render notes/streaming-sketching/index.qmd
 ## Edit
 
 - Edit `index.qmd` for the notes page.
-- Shared LaTeX commands come from the tracked snapshot in `../../latex/`.
+- Shared LaTeX commands come from `../../latex/`, which links to the sibling configs checkout.
 - Edit `_metadata.yml` for page-specific options; `../../_quarto.yml` controls the shared website. Keep this folder free of a nested `_quarto.yml` so it remains part of the notes site.
 - Edit `styles.css` for the page layout, which follows the shared notes site's
   grid layout and supports a right-hand table of contents.
