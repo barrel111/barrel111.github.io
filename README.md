@@ -7,7 +7,7 @@ picks it up on the next project render. Each talk under `talks/` owns its build.
 With Quarto 1.7.32, run `quarto preview` or `quarto render` from the root.
 Preview one note with `quarto preview notes/linear-optimization/index.qmd`.
 The Quarto output lives in `_site/`. To build the interactive talk at
-`_site/talks/deerwalk-26/`, see the [Deerwalk instructions](talks/jl-deerwalk-26/GITHUB_PAGES.md).
+`_build/talks/deerwalk-26/`, see the [Deerwalk instructions](talks/jl-deerwalk-26/GITHUB_PAGES.md).
 
 ## Shared dependencies
 
