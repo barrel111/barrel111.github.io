@@ -15,7 +15,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: writing
+      - name: Check out shared LaTeX packages
+        uses: actions/checkout@v4
+        with:
+          repository: barrel111/configs
+          ref: main
+          path: configs
+          sparse-checkout: latex
+          persist-credentials: false
       - uses: quarto-dev/quarto-actions/setup@v2
         with:
           version: 1.7.32
       - run: quarto render
+        working-directory: writing
