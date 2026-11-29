@@ -1,5 +1,8 @@
 ---
 title: Notes
+page-layout: full
+title-block-banner: false
+body-classes: notes-index
 toc: false
 listing:
   contents: "*/index.qmd"
