@@ -80,6 +80,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy site
+      - name: deploy site
         id: deployment
         uses: actions/deploy-pages@v4
