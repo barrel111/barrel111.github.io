@@ -1,0 +1,7 @@
+---
+title: "Simplex Algorithm"
+---
+
+## Simplex
+
+## Dual Simplex

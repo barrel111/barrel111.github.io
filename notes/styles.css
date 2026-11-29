@@ -13,7 +13,6 @@
 body {
   font-size: var(--notes-body-size);
   line-height: var(--notes-leading);
-  background-color: #f7f7f4;
 }
 
 /* Keep math at the surrounding text size; math-web leaves sizing to the site. */
@@ -56,12 +55,12 @@ body {
 
 /* Two-line initials for opening prose under top-level section headings.
    Contain the float fallback so a short paragraph cannot spill into a box. */
-#quarto-document-content > section:is(.level1, .level2):not(.no-dropcap) > :is(h1, h2) + p,
+#quarto-document-content > section:is(.level1, .level2):not(.no-dropcap) > :is(h2, h1:not(.dropcap-h2-only h1)) + p,
 #quarto-document-content .dropcap > p:first-child {
   display: flow-root;
 }
 
-#quarto-document-content > section:is(.level1, .level2):not(.no-dropcap) > :is(h1, h2) + p::first-letter,
+#quarto-document-content > section:is(.level1, .level2):not(.no-dropcap) > :is(h2, h1:not(.dropcap-h2-only h1)) + p::first-letter,
 #quarto-document-content .dropcap > p:first-child::first-letter {
   float: left;
   font-size: 3.4em;
@@ -74,7 +73,7 @@ body {
 /* Use native line-aware sizing where available, with the float above as a
    fallback for browsers that do not implement initial-letter. */
 @supports (initial-letter: 2) or (-webkit-initial-letter: 2) {
-  #quarto-document-content > section:is(.level1, .level2):not(.no-dropcap) > :is(h1, h2) + p::first-letter,
+  #quarto-document-content > section:is(.level1, .level2):not(.no-dropcap) > :is(h2, h1:not(.dropcap-h2-only h1)) + p::first-letter,
   #quarto-document-content .dropcap > p:first-child::first-letter {
     float: none;
     font-size: inherit;
@@ -132,18 +131,51 @@ body {
   text-align: right;
 }
 
-/* Center the collection title and listing together, including on short screens. */
+/* Keep collection navigation in a centered column starting at the top. */
 .collection-index #quarto-content {
-  display: flex;
-  flex-direction: column;
-  min-block-size: 100svh;
+  display: block;
   padding: 1.5rem;
 }
 
 .collection-index #quarto-document-content {
   width: min(100%, 64rem);
-  margin: auto;
+  margin: 0 auto;
   padding: 0;
+}
+
+.collection-index main :is(h1, h2) {
+  font-weight: 700;
+}
+
+.collection-index main h2 {
+  font-size: 1em;
+  border-bottom: 0;
+}
+
+.notes-outline {
+  line-height: 1.4;
+}
+
+.notes-outline .note-group h2,
+.notes-outline p {
+  margin-block: 0;
+  padding-block: 0;
+  line-height: inherit;
+}
+
+.notes-outline .note-group .line-block {
+  margin-block: 0.15em 0.4em;
+  padding-inline-start: 1.35em;
+}
+
+.collection-index main a[href] {
+  font-weight: inherit;
+  color: var(--bs-link-color);
+}
+
+.collection-index main a[href]:hover,
+.collection-index main a[href]:focus-visible {
+  color: var(--bs-link-hover-color);
 }
 
 .collection-index .quarto-listing {

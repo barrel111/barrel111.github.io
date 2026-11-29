@@ -1,0 +1,16 @@
+/*-- scss:defaults --*/
+$link-color: #245fc4;
+$link-hover-color: #184892;
+$link-decoration: none;
+$link-hover-decoration: none;
+
+/*-- scss:rules --*/
+/* Quarto components can set their own hover decorations. */
+a:any-link {
+  text-decoration: none !important;
+}
+
+a[href]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

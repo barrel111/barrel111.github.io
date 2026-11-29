@@ -2,6 +2,9 @@
 title: "Streaming and Sketching"
 bibliography: references.bib
 ---
+
+:::: {.column-screen .pre-body}
+
 ::: {.epigraph}
 > The art of losing isn’t hard to master;
 
@@ -16,7 +19,9 @@ bibliography: references.bib
 > We forget all too soon the things we thought we could never forget.
 >
 > [— [Joan Didion]{.smallcaps}, *Slouching Towards Bethlehem*]{.quote-source}
-::: 
+:::
+
+::::
 
 In deploying algorithms, we may be interested in properties beyond just the asymptotic runtime that classical theory focuses on.
 This includes an algorithm's non-asymptotic behavior on actually encountered instances, space usage and restrictions imposed by the input model.
@@ -126,9 +131,7 @@ The prior algorithm generalizes to solve the @prb-heavy-hitters problem too as s
 
 ### Lower Bounds
 
-::: {.under-construction}
-⚠️ **Under construction** — w/ DFAs and Myhill-Nyrode!
-:::
+**under construction**, Myhill–Nerode and more to come.
 
 ## Sampling a Multisubset
 It is often useful to be able to maintain a representative sample of the stream we are given. 

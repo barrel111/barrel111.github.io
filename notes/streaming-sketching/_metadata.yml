@@ -1,10 +1,10 @@
 # Inherit the notes website, theorem format, macros, and ToC extension.
-# Keep this page's existing stylesheet and KaTeX-based pseudocode rendering.
 from: markdown
+body-classes: dropcap-h2-only
 
 format:
   thms-html:
-    css: styles.css
+    css: [../styles.css, styles.css]
     code-copy: hover
     html-math-method:
       method: katex

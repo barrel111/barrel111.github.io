@@ -2,6 +2,8 @@ name: Check writing
 
 on:
   push:
+    branches-ignore: [main]
+    tags: ['**']
     paths-ignore: ['talks/**']
   pull_request:
     paths-ignore: ['talks/**']

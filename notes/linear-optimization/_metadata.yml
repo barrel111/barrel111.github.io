@@ -1,0 +1,5 @@
+math-web:
+  macros:
+    - lp-macros.sty
+  hooks:
+    - lp.lua

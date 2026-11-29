@@ -44,16 +44,13 @@ jobs:
         run: python -m pip install -r talks/jl-deerwalk-26/requirements-pages.txt
 
       - name: export deerwalk
-        working-directory: writing/talks/jl-deerwalk-26/notebooks
-        run: |
-          marimo check jl_nb.py
-          marimo export html-wasm jl_nb.py \
-            -o ../../../_site/talks/deerwalk-26 --mode run --force
+        working-directory: writing
+        run: make deerwalk DEERWALK_OUTPUT=_site/talks/deerwalk-26
 
       - name: restore homepage and verify public routes
         working-directory: writing
         run: |
-          git show HEAD:index.html > _site/index.html
+          cp _homepage.html _site/index.html
           cp barrel.png favicon.png _site/
           test -s _site/index.html
           test -s _site/notes/index.html

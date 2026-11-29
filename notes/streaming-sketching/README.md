@@ -23,8 +23,8 @@ quarto render notes/streaming-sketching/index.qmd
 - Edit `index.qmd` for the notes page.
 - Shared LaTeX commands come from `../../latex/`, which links to the sibling configs checkout.
 - Edit `_metadata.yml` for page-specific options; `../../_quarto.yml` controls the shared website. Keep this folder free of a nested `_quarto.yml` so it remains part of the notes site.
-- Edit `styles.css` for the page layout, which follows the shared notes site's
-  grid layout and supports a right-hand table of contents.
+- Edit `../styles.css` for the shared reading layout. This directory’s
+  `styles.css` handles the full-width opening and pseudocode comments.
 - Add `.qmd` pages and link to them from the page content.
 - Give each proof a unique `key` attribute to remember its collapsed state.
 
@@ -56,20 +56,6 @@ insert both delimiters and place the cursor inside. Matrix and cases triggers
 Formatting snippets work in prose. Snippets are suppressed inside code,
 YAML metadata, and HTML comments. Raw LaTeX environment and algorithm snippets
 remain specific to `.tex` files.
-
-## Under-construction placeholders
-
-Use a centered amber block with the same left-border treatment as theorem
-environments for unfinished material:
-
-```markdown
-::: {.under-construction}
-⚠️ **Under construction** — proof coming soon.
-:::
-```
-
-It can stand alone or wrap draft text, equations, or other blocks. If nesting
-fenced divs, use more colons on the outer fence than the inner one.
 
 ## Drop caps
 
@@ -104,17 +90,24 @@ Ordinary quotations use Markdown blockquotes, styled with a subtle left rule:
 > [— Author, *Work*]{.quote-source}
 ```
 
-For an epigraph, wrap the same block in an `.epigraph` div. It uses italic
-text, a narrower column aligned to the right, and no rule. Place it below the
-page title or immediately after a section heading:
+For material between the title and the article, put a full-width block after
+the YAML front matter. Its images and epigraphs share the page title’s center.
+The first paragraph after the block begins in the usual reading column.
 
 ```markdown
+:::: {.column-screen .pre-body}
 ::: {.epigraph}
 > Epigraph text goes here.
 >
 > [— Author, *Work*]{.quote-source}
 :::
+
+![Figure caption](image.png)
+::::
 ```
+
+Within the article, a standalone `.epigraph` aligns to the right of the reading
+column.
 
 The attribution is optional. For a bibliography citation, replace `*Work*`
 with `[@citation-key]` using a key from the page's bibliography. For multiple
@@ -153,7 +146,7 @@ It uses EB Garamond, an off-white background, a centered title banner, and a
 reading column up to 800px wide with a right-hand table of contents. Body text
 scales from 19px to 20px with a line height of 1.5. The content and ToC have
 matching 10vw outer insets on desktop. Google Fonts supplies EB Garamond
-through `styles.css`.
+through `../styles.css`.
 The `--notes-*` variables at the top of that file control the font size,
 leading, reading width, ToC width, and outer insets together.
 `--notes-title-gap` controls the space below the title block; the first epigraph

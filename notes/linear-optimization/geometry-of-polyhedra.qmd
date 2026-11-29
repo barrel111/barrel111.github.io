@@ -1,0 +1,37 @@
+---
+title: "Geometry of Polyhedra"
+---
+
+## Polytopes, Polyhedron, Cones
+
+::: {#def-polytope}
+# Polytopes
+:::
+
+::: {#def-polyhedron}
+# Polyhedra
+:::
+
+::: {#def-cones}
+# Cones
+:::
+
+::: {#def-aff-space}
+# Affine Space
+:::
+
+## Projection of Polyhedra, Fourier-Motzkin
+
+## Theorem of Alternatives
+
+### Separating Hyperplane
+
+### Farkas' Lemmas
+
+## Geometric Structure of Cones
+
+## Geometric Structure of Polyhedra
+
+## Geometric Structure of the Standard Form
+
+## Representation of Polytopes

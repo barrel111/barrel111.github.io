@@ -2,9 +2,11 @@ name: Check Deerwalk
 
 on:
   push:
-    paths: ['talks/jl-deerwalk-26/**', '.github/workflows/check-deerwalk.yml']
+    branches-ignore: [main]
+    tags: ['**']
+    paths: ['Makefile', 'talks/jl-deerwalk-26/**', '.github/workflows/check-deerwalk.yml']
   pull_request:
-    paths: ['talks/jl-deerwalk-26/**', '.github/workflows/check-deerwalk.yml']
+    paths: ['Makefile', 'talks/jl-deerwalk-26/**', '.github/workflows/check-deerwalk.yml']
   workflow_dispatch:
 
 permissions:
@@ -19,6 +21,4 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r talks/jl-deerwalk-26/requirements-pages.txt
-      - run: marimo check talks/jl-deerwalk-26/notebooks/jl_nb.py
-      - working-directory: talks/jl-deerwalk-26/notebooks
-        run: marimo export html-wasm jl_nb.py -o ../../../_build/talks/deerwalk-26 --mode run --force
+      - run: make deerwalk

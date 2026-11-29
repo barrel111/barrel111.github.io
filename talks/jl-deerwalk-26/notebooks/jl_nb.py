@@ -66,20 +66,12 @@ def _(mo, show_lecture_notes):
             return mo.md(content)
         return content
 
-    def presentation_md(content):
-        if isinstance(content, str):
-            return mo.md(content)
-        return content
-
-    def visualization_block(content):
-        return mo.callout(content, kind="neutral")
-
-    return lecture_note, presentation_md, visualization_block
+    return (lecture_note,)
 
 
 @app.cell(hide_code=True)
-def _(presentation_md):
-    presentation_md(r"""
+def _(mo):
+    mo.md(r"""
     # Randomness and Structure
     ## The Johnson-Lindenstrauss Lemma
     """)
@@ -97,16 +89,16 @@ def _(mo):
 
 
 @app.cell(hide_code=True)
-def _(presentation_md):
-    presentation_md(r"""
+def _(mo):
+    mo.md(r"""
     ### An Introduction to MNIST
     """)
     return
 
 
 @app.cell(hide_code=True)
-def _(presentation_md):
-    presentation_md(r"""
+def _(mo):
+    mo.md(r"""
     We start by considering the MNIST dataset-- a large dataset of handwritten digits. The images are black and white, centered to fit in a $28 \times 28$ bounding box.
     """)
     return
@@ -195,7 +187,7 @@ async def _(MNIST_PATH, np):
 
 
 @app.cell(hide_code=True)
-def _(PLOT_FONT_SIZES, X_uint8, np, plt, sns, visualization_block, y):
+def _(PLOT_FONT_SIZES, X_uint8, mo, np, plt, sns, y):
     _fig, _axes = plt.subplots(2, 5, figsize=(6.4, 3.0), dpi=120)
     for _digit, _axis in enumerate(_axes.flat):
         _index = np.flatnonzero(y == _digit)[0]
@@ -219,13 +211,13 @@ def _(PLOT_FONT_SIZES, X_uint8, np, plt, sns, visualization_block, y):
         fontsize=PLOT_FONT_SIZES["figure_title"],
     )
     _fig.tight_layout()
-    visualization_block(_fig)
+    mo.callout(_fig)
     return
 
 
 @app.cell
-def _(presentation_md):
-    presentation_md(r"""
+def _(mo):
+    mo.md(r"""
     Really, we may view these as elements of $\mathbb{R}^{28 \times 28} \cong \mathbb{R}^{784}$.
     """)
     return
@@ -269,7 +261,6 @@ def _(
     refresh_button,
     sns,
     vector_view,
-    visualization_block,
     y,
 ):
     _digit = digit_dropdown.value
@@ -344,13 +335,13 @@ def _(
         fontsize=PLOT_FONT_SIZES["figure_title"],
     )
     _fig.tight_layout()
-    visualization_block(mo.vstack([digit_controls, _fig], gap=0.5))
+    mo.callout(mo.vstack([digit_controls, _fig], gap=0.5))
     return
 
 
 @app.cell(hide_code=True)
-def _(presentation_md):
-    presentation_md(r"""
+def _(mo):
+    mo.md(r"""
     How can a computer figure out which "class" of digits a given picture corresponds to? Intuitively, we expect the relative activations of a pixel to be similar. Does Euclidean distance capture this notion? In some sense, yes-- the closest neighbors usually correspond to the appropriate digit class.
     """)
     return
@@ -401,7 +392,6 @@ def _(
     plt,
     query_index,
     sns,
-    visualization_block,
     y,
 ):
     _squared_distances = np.sum((X - X[query_index]) ** 2, axis=1)
@@ -491,7 +481,7 @@ def _(
     _visualization_items = [neighbor_controls, _fig]
     if _caption is not None:
         _visualization_items.append(_caption)
-    visualization_block(
+    mo.callout(
         mo.vstack(_visualization_items, gap=0.25)
     )
     return
@@ -506,8 +496,8 @@ def _(lecture_note):
 
 
 @app.cell(hide_code=True)
-def _(presentation_md):
-    presentation_md(r"""
+def _(mo):
+    mo.md(r"""
     ### Dimensionality Reduction
     """)
     return
@@ -522,8 +512,8 @@ def _(lecture_note):
 
 
 @app.cell(hide_code=True)
-def _(presentation_md):
-    presentation_md(r"""
+def _(mo):
+    mo.md(r"""
     More formally, we want a map $P: \mathbb{R}^{d} \to \mathbb{R}^{k}$, where $d = 784$ and $k \ll d$, such that
 
     \[
@@ -546,8 +536,8 @@ def _(lecture_note):
 
 
 @app.cell(hide_code=True)
-def _(presentation_md):
-    presentation_md(r"""
+def _(mo):
+    mo.md(r"""
     Choose $P \in \mathbb{R}^{k \times d}$ independently of the data, with
 
     \[
@@ -797,7 +787,6 @@ def _(
     plt,
     sns,
     total_variance,
-    visualization_block,
 ):
     _dimension = comparison_dimension.value
     _refresh_count = gaussian_refresh.value
@@ -940,15 +929,15 @@ def _(
     _visualization_items = [comparison_controls, _fig]
     if _caption is not None:
         _visualization_items.append(_caption)
-    visualization_block(
+    mo.callout(
         mo.vstack(_visualization_items, gap=0.25)
     )
     return
 
 
 @app.cell(hide_code=True)
-def _(reconstruction_gallery, visualization_block):
-    visualization_block(reconstruction_gallery)
+def _(mo, reconstruction_gallery):
+    mo.callout(reconstruction_gallery)
     return
 
 
@@ -988,8 +977,8 @@ def _(lecture_note):
 
 
 @app.cell
-def _(presentation_md):
-    presentation_md(r"""
+def _(mo):
+    mo.md(r"""
     The matrix defined by $P_{ji}\sim\mathcal N(0,1/k)$ preserves squared norm **in expectation**. We can even quantitatively show that $\lVert P v \rVert_2^2$ remain close to $\lVert v \rVert_2^2$.
     """)
     return
@@ -1037,7 +1026,6 @@ def _(
     np,
     plt,
     sns,
-    visualization_block,
 ):
     _dimension = concentration_dimension.value
     _refresh_count = concentration_refresh.value
@@ -1117,7 +1105,7 @@ def _(
     _visualization_items = [concentration_controls, _fig]
     if _caption is not None:
         _visualization_items.append(_caption)
-    visualization_block(
+    mo.callout(
         mo.vstack(_visualization_items, gap=0.25)
     )
     return
@@ -1418,16 +1406,16 @@ def _(lecture_note):
 
 
 @app.cell(hide_code=True)
-def _(presentation_md):
-    presentation_md(r"""
+def _(mo):
+    mo.md(r"""
     ### Johnson--Lindenstrauss Lemma
     """)
     return
 
 
 @app.cell(hide_code=True)
-def _(presentation_md):
-    presentation_md(r"""
+def _(mo):
+    mo.md(r"""
     Let $\mathbf{x}^{(1)},\ldots,\mathbf{x}^{(n)}\in\mathbb R^d$ and $0<\epsilon,\delta<1$. If
 
     \[

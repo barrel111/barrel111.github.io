@@ -1,7 +1,7 @@
 format:
   thms-html:
     css: styles.css
-    title-block-banner: "#f7f7f4"
+    title-block-banner: "#f2f2f2"
     title-block-banner-color: "#373a3c"
     toc: true
     toc-location: right

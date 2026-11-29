@@ -1,0 +1,15 @@
+---
+title: "Geometry of Optimization"
+---
+
+## Optimal Polyhedra
+
+## Constructing the Dual
+
+## Weak, Strong Duality
+
+## Complementary Slackness
+
+## Interpretation of Dual Solutions
+
+## General Polyhedral Representation

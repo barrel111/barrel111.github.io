@@ -4,9 +4,16 @@ page-layout: full
 title-block-banner: false
 body-classes: collection-index
 toc: false
-listing:
-  contents: "*/index.qmd"
-  type: table
-  fields: [title]
-  sort: "title asc"
 ---
+
+:::: {.notes-outline}
+
+::: {.note-group}
+## [Linear Optimization](linear-optimization/index.qmd)
+
+{{< include linear-optimization/_chapters.md >}}
+:::
+
+[**Probability**](probability/index.qmd){#probability}\
+[**Streaming and Sketching**](streaming-sketching/index.qmd){#streaming-and-sketching}
+::::
