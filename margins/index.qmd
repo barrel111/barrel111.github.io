@@ -1,5 +1,10 @@
 ---
 title: Margins
+page-layout: full
+title-block-banner: false
+body-classes: collection-index
+toc: false
+css: ../notes/styles.css
 listing:
   contents: entries
   type: table

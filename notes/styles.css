@@ -133,23 +133,23 @@ body {
 }
 
 /* Center the collection title and listing together, including on short screens. */
-.notes-index #quarto-content {
+.collection-index #quarto-content {
   display: flex;
   flex-direction: column;
   min-block-size: 100svh;
   padding: 1.5rem;
 }
 
-.notes-index #quarto-document-content {
+.collection-index #quarto-document-content {
   width: min(100%, 64rem);
   margin: auto;
   padding: 0;
 }
 
-.notes-index .quarto-listing {
+.collection-index .quarto-listing {
   padding-block-end: 0;
 }
 
-.notes-index .quarto-listing-table {
+.collection-index .quarto-listing-table {
   margin-block-end: 0;
 }
