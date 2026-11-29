@@ -1,0 +1,13 @@
+format:
+  thms-html:
+    css: styles.css
+    title-block-banner: "#f7f7f4"
+    title-block-banner-color: "#373a3c"
+    toc: true
+    toc-location: right
+    number-sections: false
+
+filters:
+  - toc-start
+
+toc-start: first-section

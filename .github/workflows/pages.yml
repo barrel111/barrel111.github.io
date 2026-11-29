@@ -1,0 +1,85 @@
+name: build and publish site
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: writing
+
+      - name: check out shared LaTeX packages
+        uses: actions/checkout@v4
+        with:
+          repository: barrel111/configs
+          ref: main
+          path: configs
+          sparse-checkout: latex
+          persist-credentials: false
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.7.32
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: render notes and margins
+        working-directory: writing
+        run: quarto render
+
+      - name: install talk build dependencies
+        working-directory: writing
+        run: python -m pip install -r talks/jl-deerwalk-26/requirements-pages.txt
+
+      - name: export deerwalk
+        working-directory: writing/talks/jl-deerwalk-26/notebooks
+        run: |
+          marimo check jl_nb.py
+          marimo export html-wasm jl_nb.py \
+            -o ../../../_site/talks/deerwalk-26 --mode run --force
+
+      - name: restore homepage and verify public routes
+        working-directory: writing
+        run: |
+          git show HEAD:index.html > _site/index.html
+          cp barrel.png favicon.png _site/
+          test -s _site/index.html
+          test -s _site/notes/index.html
+          test -s _site/notes/linear-optimization/index.html
+          test -s _site/notes/probability/index.html
+          test -s _site/notes/streaming-sketching/index.html
+          test -s _site/margins/index.html
+          test -s _site/talks/deerwalk-26/index.html
+          test -s _site/talks/deerwalk-26/public/mnist_10k.npz
+
+      - name: upload assembled site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: writing/_site
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: deploy site
+        id: deployment
+        uses: actions/deploy-pages@v4
